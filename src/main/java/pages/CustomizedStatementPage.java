@@ -6,7 +6,6 @@ import org.openqa.selenium.WebDriver;
 public class CustomizedStatementPage {
     private WebDriver driver;
 
-    // Locators
     private By linkCustomizedStatement = By.linkText("Customised Statement");
     private By txtAccountNo = By.name("accountno");
     private By txtFromDate = By.name("fdate");
@@ -19,7 +18,6 @@ public class CustomizedStatementPage {
         this.driver = driver;
     }
 
-    // Actions
     public void clickCustomizedStatementMenu() {
         driver.findElement(linkCustomizedStatement).click();
     }

@@ -6,7 +6,6 @@ import org.openqa.selenium.WebDriver;
 public class LoginPage {
     private WebDriver driver;
 
-    // Locators
     private By txtUserId = By.name("uid");
     private By txtPassword = By.name("password");
     private By btnLogin = By.name("btnLogin");
@@ -15,7 +14,6 @@ public class LoginPage {
         this.driver = driver;
     }
 
-    // Actions
     public void enterUserId(String userId) {
         driver.findElement(txtUserId).sendKeys(userId);
     }

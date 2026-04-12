@@ -30,8 +30,8 @@ public class BaseTest {
 
     // Dung chung
     public void bypassLoginToDashboard() {
-        driver.findElement(By.name("uid")).sendKeys("mngr657066"); // Nhớ thay ID thực tế
-        driver.findElement(By.name("password")).sendKeys("EqyrAhU"); // Nhớ thay Pass thực tế
+        driver.findElement(By.name("uid")).sendKeys("mngr658860"); // Nhớ thay ID thực tế
+        driver.findElement(By.name("password")).sendKeys("uparEvy"); // Nhớ thay Pass thực tế
         driver.findElement(By.name("btnLogin")).click();
         System.out.println("Đã dùng cửa sau vào Dashboard thành công!");
     }
