@@ -59,7 +59,7 @@ public class WithdrawalPOMTest extends BaseTest {
         WithdrawalPage page = new WithdrawalPage(driver);
 
         page.open();
-        page.enterAccountNo("123456");
+        page.enterAccountNo("181340");
         page.enterAmount("500");
         page.enterDescription("rut tien");
         page.reset();

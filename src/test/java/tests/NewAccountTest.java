@@ -1,21 +1,25 @@
 package tests;
 
 import org.testng.annotations.Test;
-import pages.LoginPage;
 import pages.NewAccountPage;
 
 public class NewAccountTest extends BaseTest {
+
     @Test
-    public void testAddNewAccount() {
+    public void testAddNewAccount() throws InterruptedException {
         bypassLoginToDashboard();
-        LoginPage loginPage = new LoginPage(driver);
+
+        Thread.sleep(3000);
 
         driver.get("https://www.demo.guru99.com/V4/manager/addAccount.php");
 
-        NewAccountPage accountPage = new NewAccountPage(driver);
+        Thread.sleep(2000);
 
-        String customerId = "12345";
+        NewAccountPage accountPage = new NewAccountPage(driver);
+        String customerId = "22223";
+
         accountPage.createNewAccount(customerId, "Savings", "500");
 
+        Thread.sleep(3000);
     }
 }

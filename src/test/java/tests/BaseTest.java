@@ -13,13 +13,11 @@ public class BaseTest {
 
     @BeforeMethod
     public void setUp() {
-        // 1. KHÔNG CẦN dòng System.setProperty nữa! Đã bị xóa.
 
-        // 2. Chỉ cần cấu hình đường dẫn tới trình duyệt Brave của bạn
         ChromeOptions options = new ChromeOptions();
         options.setBinary("C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe");
 
-        // 3. Khởi tạo driver (Selenium Manager sẽ tự động tải ChromeDriver tương ứng ẩn dưới nền)
+        // Khởi tạo driver (Selenium Manager sẽ tự động tải ChromeDriver tương ứng ẩn dưới nền)
         driver = new ChromeDriver(options);
 
         driver.manage().window().maximize();
@@ -30,8 +28,8 @@ public class BaseTest {
 
     // Dung chung
     public void bypassLoginToDashboard() {
-        driver.findElement(By.name("uid")).sendKeys("mngr658860"); // Nhớ thay ID thực tế
-        driver.findElement(By.name("password")).sendKeys("uparEvy"); // Nhớ thay Pass thực tế
+        driver.findElement(By.name("uid")).sendKeys("mngr658860");
+        driver.findElement(By.name("password")).sendKeys("uparEvy");
         driver.findElement(By.name("btnLogin")).click();
         System.out.println("Đã dùng cửa sau vào Dashboard thành công!");
     }

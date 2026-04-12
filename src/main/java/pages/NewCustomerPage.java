@@ -1,38 +1,45 @@
 package pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
 public class NewCustomerPage {
-    WebDriver driver;
+    private WebDriver driver;
 
-    @FindBy(name = "name") WebElement txtCustomerName;
-    @FindBy(xpath = "//input[@value='f']") WebElement rdGenderFemale;
-    @FindBy(name = "dob") WebElement txtDob;
-    @FindBy(name = "addr") WebElement txtAddress;
-    @FindBy(name = "city") WebElement txtCity;
-    @FindBy(name = "state") WebElement txtState;
-    @FindBy(name = "pinno") WebElement txtPin;
-    @FindBy(name = "telephoneno") WebElement txtMobile;
-    @FindBy(name = "emailid") WebElement txtEmail;
-    @FindBy(name = "sub") WebElement btnSubmit;
+    private By txtName = By.name("name");
+    private By rdoMale = By.xpath("//input[@value='m']");
+    private By txtDob = By.name("dob");
+    private By txtAddress = By.name("addr");
+    private By txtCity = By.name("city");
+    private By txtState = By.name("state");
+    private By txtPin = By.name("pinno");
+    private By txtMobile = By.name("telephoneno");
+    private By txtEmail = By.name("emailid");
+    private By txtPassword = By.name("password");
+    private By btnSubmit = By.name("sub");
 
     public NewCustomerPage(WebDriver driver) {
         this.driver = driver;
-        PageFactory.initElements(driver, this);
     }
 
-    public void createNewCustomer(String name, String dob, String addr, String city, String state, String pin, String mobile, String email) {
-        txtCustomerName.sendKeys(name);
-        txtDob.sendKeys(dob);
-        txtAddress.sendKeys(addr);
-        txtCity.sendKeys(city);
-        txtState.sendKeys(state);
-        txtPin.sendKeys(pin);
-        txtMobile.sendKeys(mobile);
-        txtEmail.sendKeys(email);
-        btnSubmit.click();
+    public void createNewCustomer(String name, String dob, String address, String city, String state, String pin, String mobile, String email, String password) {
+
+        driver.findElement(txtName).sendKeys(name);
+
+        driver.findElement(rdoMale).click();
+
+        driver.findElement(txtDob).sendKeys(dob);
+
+        driver.findElement(txtAddress).sendKeys(address);
+        driver.findElement(txtCity).sendKeys(city);
+        driver.findElement(txtState).sendKeys(state);
+
+        driver.findElement(txtPin).sendKeys(pin);
+        driver.findElement(txtMobile).sendKeys(mobile);
+
+        driver.findElement(txtEmail).sendKeys(email);
+        driver.findElement(txtPassword).sendKeys(password);
+
+        driver.findElement(btnSubmit).click();
     }
 }
