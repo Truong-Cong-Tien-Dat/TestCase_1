@@ -1,125 +1,40 @@
 package pages;
 
-import java.time.Duration;
 import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 public class FundTransferPage {
-    private final WebDriver driver;
+    private WebDriver driver;
+    private WebDriverWait wait;
 
-    private static final String FUND_TRANSFER_URL = "https://www.demo.guru99.com/V4/manager/FundTransInput.php";
-    private final By fundTransferMenu = By.linkText("Fund Transfer");
-    private final By payersAccountInput = By.name("payersaccount");
-    private final By payeesAccountInput = By.name("payeeaccount");
-    private final By amountInput = By.name("ammount");
-    private final By descriptionInput = By.name("desc");
-    private final By submitButton = By.name("AccSubmit");
-    private final By resetButton = By.name("res");
+    private By txtPayerAccount = By.name("payersaccount");
+    private By txtPayeeAccount = By.name("payeeaccount");
+    private By txtAmount = By.name("ammount");
+    private By txtDescription = By.name("desc");
+    private By btnSubmit = By.name("AccSubmit");
+    private By btnReset = By.name("res");
 
-    private final By payersAccountMessage = By.id("message10");
-    private final By payeesAccountMessage = By.id("message11");
-    private final By amountMessage = By.id("message1");
-    private final By descriptionMessage = By.id("message17");
+    private By lblPayerErr = By.id("message10");
+    private By lblPayeeErr = By.id("message11");
+    private By lblAmountErr = By.id("message1");
+    private By lblDescErr = By.id("message17");
 
     public FundTransferPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    public void open() {
-        driver.get(FUND_TRANSFER_URL);
-        if (isFormDisplayed()) {
-            return;
-        }
-
-        // Guru99 occasionally redirects to Manager Home; click the menu once to recover.
-        try {
-            driver.findElement(fundTransferMenu).click();
-        } catch (Exception ignored) {
-            // If menu is not available, keep the final form check error for diagnosis.
-        }
-
-        if (!isFormDisplayed()) {
-            String message = String.format(
-                    "Fund Transfer form is not loaded. url=%s, title=%s",
-                    driver.getCurrentUrl(),
-                    driver.getTitle()
-            );
-            throw new NoSuchElementException(message);
-        }
+    private WebElement findInput(By locator) {
+        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
-    public void enterPayersAccount(String payersAccount) {
-        WebElement input = findInput(payersAccountInput, "payersaccount");
-        input.clear();
-        input.sendKeys(payersAccount);
-    }
-
-    public void enterPayeesAccount(String payeesAccount) {
-        WebElement input = findInput(payeesAccountInput, "payeeaccount");
-        input.clear();
-        input.sendKeys(payeesAccount);
-    }
-
-    public void enterAmount(String amount) {
-        WebElement input = findInput(amountInput, "ammount");
-        input.clear();
-        input.sendKeys(amount);
-    }
-
-    public void enterDescription(String description) {
-        WebElement input = findInput(descriptionInput, "desc");
-        input.clear();
-        input.sendKeys(description);
-    }
-
-    public void submit() {
-        driver.findElement(submitButton).click();
-    }
-
-    public void reset() {
-        driver.findElement(resetButton).click();
-    }
-
-    public String getPayersAccountValue() {
-        return driver.findElement(payersAccountInput).getAttribute("value");
-    }
-
-    public String getPayeesAccountValue() {
-        return driver.findElement(payeesAccountInput).getAttribute("value");
-    }
-
-    public String getAmountValue() {
-        return driver.findElement(amountInput).getAttribute("value");
-    }
-
-    public String getDescriptionValue() {
-        return driver.findElement(descriptionInput).getAttribute("value");
-    }
-
-    public String waitAndGetPayersAccountValidation() {
-        return waitForNonEmptyLabel(payersAccountMessage);
-    }
-
-    public String waitAndGetPayeesAccountValidation() {
-        return waitForNonEmptyLabel(payeesAccountMessage);
-    }
-
-    public String waitAndGetAmountValidation() {
-        return waitForNonEmptyLabel(amountMessage);
-    }
-
-    public String waitAndGetDescriptionValidation() {
-        return waitForNonEmptyLabel(descriptionMessage);
-    }
-
-    private String waitForNonEmptyLabel(By locator) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+    private String waitForNonEmptyText(By locator) {
         wait.until((ExpectedCondition<Boolean>) wd -> {
             String text = wd.findElement(locator).getText();
             return text != null && !text.trim().isEmpty();
@@ -127,43 +42,61 @@ public class FundTransferPage {
         return driver.findElement(locator).getText().trim();
     }
 
-    private WebElement findInput(By locator, String logicalName) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(8));
-        try {
-            return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
-        } catch (TimeoutException ex) {
-            String html = driver.getPageSource();
-            boolean hasPayers = html.contains("name=\"payersaccount\"");
-            boolean hasPayees = html.contains("name=\"payeeaccount\"");
-            boolean hasAmount = html.contains("name=\"ammount\"");
-            boolean hasDesc = html.contains("name=\"desc\"");
-            boolean looksLikeLoginPage = html.contains("name=\"uid\"") && html.contains("name=\"password\"");
-            String message = String.format(
-                    "Cannot find input '%s'. url=%s, title=%s, markers[payers=%s, payees=%s, ammount=%s, desc=%s, loginPage=%s]",
-                    logicalName,
-                    driver.getCurrentUrl(),
-                    driver.getTitle(),
-                    hasPayers,
-                    hasPayees,
-                    hasAmount,
-                    hasDesc,
-                    looksLikeLoginPage
-            );
-            throw new NoSuchElementException(message, ex);
-        }
+    public void enterPayerAccount(String payer) {
+        WebElement input = findInput(txtPayerAccount);
+        input.clear();
+        input.sendKeys(payer, Keys.TAB);
     }
 
-    private boolean isFormDisplayed() {
-        try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(6));
-            wait.until(ExpectedConditions.presenceOfElementLocated(payersAccountInput));
-            return true;
-        } catch (TimeoutException ex) {
-            return false;
-        }
+    public void enterPayeeAccount(String payee) {
+        WebElement input = findInput(txtPayeeAccount);
+        input.clear();
+        input.sendKeys(payee, Keys.TAB);
+    }
+
+    public void enterAmount(String amount) {
+        WebElement input = findInput(txtAmount);
+        input.clear();
+        input.sendKeys(amount);
+        driver.findElement(By.tagName("body")).click();
+    }
+
+    public void enterDescription(String description) {
+        WebElement input = findInput(txtDescription);
+        input.clear();
+        input.sendKeys(description);
+        driver.findElement(By.tagName("body")).click();
+    }
+
+    public void submit() {
+        findInput(btnSubmit).click();
+    }
+
+    public void reset() {
+        findInput(btnReset).click();
+    }
+
+    public String waitAndGetPayerValidation() {
+        return waitForNonEmptyText(lblPayerErr);
+    }
+
+    public String waitAndGetPayeeValidation() {
+        return waitForNonEmptyText(lblPayeeErr);
+    }
+
+    public String waitAndGetAmountValidation() {
+        return waitForNonEmptyText(lblAmountErr);
+    }
+
+    public String waitAndGetDescriptionValidation() {
+        return waitForNonEmptyText(lblDescErr);
+    }
+
+    public void performFundTransfer(String payer, String payee, String amount, String desc) {
+        enterPayerAccount(payer);
+        enterPayeeAccount(payee);
+        enterAmount(amount);
+        enterDescription(desc);
+        submit();
     }
 }
-
-
-
-
