@@ -9,6 +9,9 @@ import java.time.Duration;
 
 public class FundTransferPOMTest extends BaseTest {
 
+    private final String payerID = PAYER_ID;
+    private final String payeeID = PAYEE_ID;
+
     @Test(priority = 1, description = "TC01: Chuyển khoản thành công (Kiểm tra Redirect)")
     public void testFundTransferSuccessfully() throws InterruptedException {
         bypassLoginToDashboard();
@@ -16,21 +19,19 @@ public class FundTransferPOMTest extends BaseTest {
         try { driver.switchTo().alert().accept(); } catch (Exception e) {}
 
         FundTransferPage page = new FundTransferPage(driver);
-        String payerID = "181340"; 
-        String payeeID = "181341";
 
         page.performFundTransfer(payerID, payeeID, "100", "Chuyen tien");
         Thread.sleep(2000);
 
         try {
             String alertMsg = driver.switchTo().alert().getText();
-            System.out.println("⚠️ LƯU Ý DATA: Web chặn với lý do: " + alertMsg);
+            System.out.println("LUU Y DATA: Web chan voi ly do: " + alertMsg);
             driver.switchTo().alert().accept();
             Assert.assertTrue(true);
         } catch (Exception e) {
             String currentUrl = driver.getCurrentUrl();
-            Assert.assertTrue(currentUrl.contains("FundTrans.php"), "Lỗi: Không chuyển hướng đến trang kết quả!");
-            System.out.println("🎉 CHUYỂN TIỀN THÀNH CÔNG TỪ " + payerID + " SANG " + payeeID);
+            Assert.assertTrue(currentUrl.contains("FundTrans.php"), "Loi: Khong chuyen huong den trang ket qua!");
+            System.out.println("CHUYEN TIEN THANH CONG TU " + payerID + " SANG " + payeeID);
         }
     }
 
@@ -41,7 +42,7 @@ public class FundTransferPOMTest extends BaseTest {
         try { driver.switchTo().alert().accept(); } catch (Exception e) {}
 
         FundTransferPage page = new FundTransferPage(driver);
-        page.performFundTransfer("181340", "181340", "100", "Loi trung id");
+        page.performFundTransfer(payerID, payerID, "100", "Loi trung id");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         try {
@@ -52,9 +53,9 @@ public class FundTransferPOMTest extends BaseTest {
                     "Alert không đúng! Thực tế nhận được: " + alertMsg);
 
             driver.switchTo().alert().accept();
-            System.out.println("✔️ TC02 Pass: Đã bắt được lỗi trùng tài khoản.");
+            System.out.println("TC02 PASS: Da bat duoc loi trung tai khoan.");
         } catch (org.openqa.selenium.TimeoutException e) {
-            Assert.fail("Server không hiển thị Alert báo lỗi!");
+            Assert.fail("Server khong hien thi Alert bao loi!");
         }
     }
 
@@ -91,7 +92,7 @@ public class FundTransferPOMTest extends BaseTest {
         try { driver.switchTo().alert().accept(); } catch (Exception e) {}
 
         FundTransferPage page = new FundTransferPage(driver);
-        page.enterPayerAccount("181340");
+        page.enterPayerAccount(payerID);
         page.enterPayeeAccount("");
 
         String validation = page.waitAndGetPayeeValidation();
@@ -118,8 +119,8 @@ public class FundTransferPOMTest extends BaseTest {
         try { driver.switchTo().alert().accept(); } catch (Exception e) {}
 
         FundTransferPage page = new FundTransferPage(driver);
-        page.enterPayerAccount("181340");
-        page.enterPayeeAccount("181341");
+        page.enterPayerAccount(payerID);
+        page.enterPayeeAccount(payeeID);
         page.enterAmount("");
 
         String validation = page.waitAndGetAmountValidation();
@@ -146,8 +147,8 @@ public class FundTransferPOMTest extends BaseTest {
         try { driver.switchTo().alert().accept(); } catch (Exception e) {}
 
         FundTransferPage page = new FundTransferPage(driver);
-        page.enterPayerAccount("181340");
-        page.enterPayeeAccount("181341");
+        page.enterPayerAccount(payerID);
+        page.enterPayeeAccount(payeeID);
         page.enterAmount("500");
         page.enterDescription("");
 
