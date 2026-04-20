@@ -9,7 +9,7 @@ import org.testng.annotations.Test;
 import pages.WithdrawalPage;
 import java.time.Duration;
 
-public class WithdrawalPOMTest extends BaseTest {
+public class WithdrawalTest extends BaseTest {
     WithdrawalPage withdrawPage;
     private final String accountId = PAYER_ID;
 

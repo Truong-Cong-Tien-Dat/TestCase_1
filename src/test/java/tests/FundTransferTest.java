@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 import pages.FundTransferPage;
 import java.time.Duration;
 
-public class FundTransferPOMTest extends BaseTest {
+public class FundTransferTest extends BaseTest {
 
     private final String payerID = PAYER_ID;
     private final String payeeID = PAYEE_ID;
